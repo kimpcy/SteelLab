@@ -59,6 +59,28 @@ The 13 composition features are `c, mn, si, cr, ni, mo, v, n, nb, co, w, al, ti`
 
 No experimental raw CSV is distributed in this repository. Before sharing it, verify both the original data license and redistribution rights; independently downloaded records are not automatically ours to republish.
 
+## Verified local run (26 December 2026)
+
+On Windows with Python 3.12, the GitHub checkout passed **7 unit tests**, successfully downloaded the Matminer data, completed `advanced.py`, and opened the Streamlit dashboard. The user also confirmed the prediction, validation, and search tabs work.
+
+### Hold-out metrics from the local run
+
+| Property | Selected model | R² | MAE |
+|---|---|---:|---:|
+| Yield strength | Random Forest | 0.7099 | 99.65 MPa |
+| Ultimate tensile strength | Random Forest | 0.8033 | 100.27 MPa |
+| Elongation | Random Forest | 0.4405 | 2.55 percentage points |
+
+These are metrics from this specific split, **not claims of external generalization**. Exact numbers may change if code, library versions, split, or preprocessing change.
+
+The repeated retrospective multiobjective search used 303 unique composition candidates, 30 initializations, and 20 evaluations per run. Mean final illustrative utilities: Bayesian **0.9721** vs random **0.9892**. Bayesian won 11 runs, random won 14, and five tied. No Bayesian advantage can be claimed from this experiment.
+
+### Dataset licensing
+
+Matminer is a BSD-licensed **software package**; this does not automatically grant permission to redistribute every third-party dataset accessed through it. The upstream dataset is attributed to **Citrine Informatics**. A clear dataset-specific redistribution grant for `steel_strength` has **not** been confirmed, so raw records are not bundled in this repository. Users retrieve the data themselves using Matminer's dataset loader.
+
+Sources: [Matminer dataset summary](https://hackingmaterials.lbl.gov/matminer/dataset_summary.html) · [Matminer documentation and citation policy](https://hackingmaterials.lbl.gov/matminer/) · [Matbench steel provenance](https://hackingmaterials.lbl.gov/automatminer/datasets.html)
+
 ## Method and research limitations
 
 - The composition-grouped 75/25 split helps limit leakage between identical compositions. This does not substitute for external validation by alloy family or production process.
@@ -82,3 +104,8 @@ No experimental raw CSV is distributed in this repository. Before sharing it, ve
 ## Use in a portfolio
 
 This is a self-directed **educational** applied machine-learning project, not a peer-reviewed publication or an experimentally validated new steel alloy. Future research could add process information, calibrated prediction intervals, alloy family validation and prospective tests.
+
+
+## Screenshot guidance
+
+For a portfolio image, take a screenshot of the **local** Streamlit dashboard while showing the three summary counts and the composition predictor. Check that the image contains no private browser tabs or personal information. Save it as `docs/steellab-dashboard.png` before embedding it with `![SteelLab dashboard](docs/steellab-dashboard.png)`. No screenshot is included in this repository yet.
