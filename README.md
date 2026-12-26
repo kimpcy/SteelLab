@@ -4,6 +4,8 @@
 
 An educational research prototype for screening steel compositions and exploring the trade-off between tensile strength and ductility.
 
+![SteelLab Streamlit dashboard screenshot](image.png)
+
 **Status:** Research prototype; not validated for industrial design or manufacturing. Repository is private while the upstream experimental dataset's redistribution terms are being checked. Experimental data and fitted binaries are **not included**.
 
 ## Features
@@ -106,6 +108,6 @@ Sources: [Matminer dataset summary](https://hackingmaterials.lbl.gov/matminer/da
 This is a self-directed **educational** applied machine-learning project, not a peer-reviewed publication or an experimentally validated new steel alloy. Future research could add process information, calibrated prediction intervals, alloy family validation and prospective tests.
 
 
-## Screenshot guidance
+## Dashboard screenshot
 
-For a portfolio image, take a screenshot of the **local** Streamlit dashboard while showing the three summary counts and the composition predictor. Check that the image contains no private browser tabs or personal information. Save it as `docs/steellab-dashboard.png` before embedding it with `![SteelLab dashboard](docs/steellab-dashboard.png)`. No screenshot is included in this repository yet.
+The screenshot above shows the locally running Streamlit application. It is an illustration of the interface, not evidence that predictions have been experimentally validated.
