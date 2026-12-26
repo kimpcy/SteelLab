@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research input data and derived results; excluded pending source license review
+data/
+advanced_results/
+experimental_results/
+demo_results/
+results/
+*.joblib
